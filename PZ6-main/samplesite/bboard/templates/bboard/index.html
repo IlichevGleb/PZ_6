@@ -1,0 +1,22 @@
+{% extends "layout/basic.html" %}
+{% block content %}
+{% for bb in bbs %}
+<div>
+    <h2>{{ bb.title }}</h2>
+    <p>{{ bb.content }}</p>
+    <p><a href="{% url 'rubric_bbs' bb.rubric.pk %}">
+    {{ bb.rubric.name }}</a></p>
+    <p>
+                {% if bb.stickers.all %}
+                    <strong>Метки:</strong>
+                    {% for sticker in bb.stickers.all %}
+                        <span style="background-color: #eee; padding: 2px 5px; margin-right: 5px; border-radius: 3px;">
+                            {{ sticker.name }}
+                        </span>
+                    {% endfor %}
+                {% endif %}
+    </p>
+    <p>{{ bb.published|date:"d.m.Y H:i:s" }}</p>
+</div>
+{% endfor %}
+{% endblock %}
